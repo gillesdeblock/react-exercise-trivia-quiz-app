@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Wat is de hoofdstad van Frankrijk?",
+    "options": ["Lyon", "Parijs", "Marseille", "Nice"],
+    "answer": "Parijs"
+  },
+  {
+    "question": "Welke methode gebruik je in JavaScript om een array te filteren?",
+    "options": ["map()", "reduce()", "filter()", "sort()"],
+    "answer": "filter()"
+  },
+  {
+    "question": "Wat betekent JSX in React?",
+    "options": [
+      "JavaScript XML",
+      "JSON Syntax Extension",
+      "Java Syntax eXtension",
+      "Just Simple eXpressions"
+    ],
+    "answer": "JavaScript XML"
+  },
+  {
+    "question": "Welke hook gebruik je in React om state toe te voegen aan een function component?",
+    "options": ["useEffect", "useState", "useMemo", "useReducer"],
+    "answer": "useState"
+  },
+  {
+    "question": "Wat doet de dependency-array in useEffect?",
+    "options": [
+      "Zorgt ervoor dat de effect nooit wordt uitgevoerd",
+      "Bepaalt wanneer de effect opnieuw wordt uitgevoerd",
+      "Bevat alle variabelen uit de scope",
+      "Wordt gebruikt om cleanup-functies te definiëren"
+    ],
+    "answer": "Bepaalt wanneer de effect opnieuw wordt uitgevoerd"
+  },
+  {
+    "question": "Wat is de standaard manier om meerdere elementen te groeperen zonder extra DOM-node?",
+    "options": ["<div>", "<section>", "<Fragment>", "<span>"],
+    "answer": "<Fragment>"
+  },
+  {
+    "question": "Wat krijg je terug van useState()?",
+    "options": [
+      "Alle props en een setterfunctie",
+      "Een array met de huidige waarde en een setterfunctie",
+      "Een object met value en setValue",
+      "Enkel de setterfunctie"
+    ],
+    "answer": "Een array met de huidige waarde en een setterfunctie"
+  },
+  {
+    "question": "Wat gebeurt er als je een state direct muteert in React (bijv. array.push)?",
+    "options": [
+      "React voert automatisch een re-render uit",
+      "De component crasht",
+      "Er gebeurt niets tenzij je setState aanroept",
+      "De DOM wordt direct aangepast"
+    ],
+    "answer": "Er gebeurt niets tenzij je setState aanroept"
+  }
+]
