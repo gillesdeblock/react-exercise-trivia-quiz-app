@@ -1,61 +1,53 @@
-import { useState, type ReactNode } from "react";
+import type { Answer } from '../types/Answer'
+import type { Question, QuestionOptionStatus } from '../types/Question'
+import type { ReactNode } from 'react'
+import { useState } from 'react'
+import { v4 as uuid } from 'uuid'
 
 interface QuestionProps {
-    question: string
-    options: string[]
-    answer: string
-    onCorrectAnswer: Function
+    question: Question
+    answered: boolean
+    onAnswer: (answer: Answer) => void
 }
 
 interface QuestionOptionProps {
     children: ReactNode
-    mode: QuestionOptionMode
+    status: QuestionOptionStatus
+    disabled: boolean
     onClick: Function
 }
 
-type QuestionOptionMode = 'unselected' | 'selected' | 'incorrect' | 'correct'
-
-const getStyleByMode = (mode: QuestionOptionMode) => {
-    switch (mode) {
-        case 'incorrect': return 'bg-red-500 text-white font-semibold';
-        case 'correct': return 'bg-green-500 text-white font-semibold';
-        case 'selected': return 'bg-slate-200 hover:bg-slate-300 font-semibold';
-        case 'unselected': default: return 'bg-slate-50 hover:bg-slate-100 active:bg-slate-200';
-    }
-}
-
-function Question({ question, options, answer, onCorrectAnswer }: QuestionProps) {
+function QuestionComponent({ question, answered, onAnswer }: QuestionProps ) {
+    const { description, options, answer } = question;
     const [index, setIndex] = useState(0);
-    const [showResult, setShowResult] = useState(false);
-    const isCorrectAnswer = options[index] === answer;
 
-    const getOptionMode = (option: string): QuestionOptionMode => {
-        const isSelected = options[index] === option;
-        const isCorrect = option === answer;
-        if (showResult && isCorrect) {
-            return 'correct';
-        } else if (showResult && !isCorrect && isSelected) {
-            return 'incorrect';
-        } else if (isSelected) {
-            return 'selected';
+    const isSelected = (option: string) => options[index] === option;
+
+    const getStatus = (option: string): QuestionOptionStatus => {
+        if (!answered) {
+            return isSelected(option) ? 'selected' : 'unselected'
+        } else if (isSelected(option)) {
+            return option === answer ? 'correct' : 'incorrect'
         }
-        return 'unselected';
+        return option === answer ? 'correct' : 'unselected'
     }
 
-    const onConfirm = () => {
-        setShowResult(true);
-        if (isCorrectAnswer) onCorrectAnswer();
-    }
+    const onConfirm = () => onAnswer({
+        id: uuid(),
+        given: options[index],
+        expected: question.answer,
+    })
     
     return (
         <>
-            <div className="text-lg font-semibold mb-4">{question}</div>
+            <div className="text-lg font-semibold mb-4">{description}</div>
             <div className="grid grid-cols-2 gap-4 mb-4">
                 {
                     options.map((option, idx) => (
                         <QuestionOption
                             key={idx}
-                            mode={getOptionMode(option)}
+                            status={getStatus(option)}
+                            disabled={answered}
                             onClick={() => setIndex(idx)}
                         >
                             {option}
@@ -63,24 +55,39 @@ function Question({ question, options, answer, onCorrectAnswer }: QuestionProps)
                     ))
                 }
             </div>
-            <div className="flex justify-center">
-                {!showResult && <button
-                    className="border px-4 py-2 bg-blue-400 hover:bg-blue-500 active:bg-blue-600 text-white font-bold"
-                    onClick={onConfirm}
-                >
-                    Confirm
-                </button>}
-            </div>
+            {
+                !answered && <div className="flex justify-center">
+                    <button className="button" onClick={onConfirm}>Confirm</button>
+                </div>
+            }
         </>
     )
 }
 
-function QuestionOption({ children, mode = 'unselected', onClick }: QuestionOptionProps) {
+function QuestionOption({ children, status = 'unselected', disabled, onClick }: QuestionOptionProps) {
+    let className = `px-4 py-2 border`
+    if (!disabled) {
+        className += ' hover:cursor-pointer'
+    }
+
+    switch (status) {
+        case 'incorrect': className += ' bg-red-500 text-white font-semibold'; break;
+        case 'correct': className += ' bg-green-500 text-white font-semibold'; break;
+        case 'selected': className += ' bg-slate-200 hover:bg-slate-300 font-semibold'; break;
+        case 'unselected': default: className += ' bg-slate-50 hover:bg-slate-100 active:bg-slate-200'; break;
+    }
+
+    const onSelect = () => {
+        if (!disabled) {
+            onClick()
+        }
+    }
+
     return (
-        <div className={`px-4 py-2 border hover:cursor-pointer ${getStyleByMode(mode)}`} onClick={() => onClick()}>
+        <div className={className} onClick={onSelect}>
             {children}
         </div>
     )
 }
 
-export default Question;
+export default QuestionComponent;

@@ -18,10 +18,17 @@ body {
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+.button {
+  @apply border px-4 py-2 bg-blue-400 hover:bg-blue-500 active:bg-blue-600 text-white font-semibold;
+}
+
+.button--inverted {
+  @apply border px-4 py-2 bg-white hover:bg-slate-50 active:bg-slate-100 text-blue-400 border-blue-400 font-semibold;
+}
+
+.absolute-center {
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
 }
